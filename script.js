@@ -2,10 +2,21 @@ const previousButton = document.querySelector('.js-prev-button');
 const nextButton = document.querySelector('.js-next-button');
 const progressBarLine = document.querySelector('.js-progress-bar-line');
 const statusMessage = document.querySelector('.js-status-message');
+const buttonsContainer = document.querySelector('.js-buttons-container');
 
 let width = 0;
 
 nextButton.addEventListener('click', () => {
+  if (statusMessage.classList.contains('animate-opacity') && buttonsContainer.classList.contains('animate-opacity')) {
+    statusMessage.classList.remove('animate-opacity');
+    buttonsContainer.classList.remove('animate-opacity');
+    void statusMessage.offsetWidth;
+    void buttonsContainer.offsetWidth;
+  }
+
+  statusMessage.classList.add('animate-opacity');
+  buttonsContainer.classList.add('animate-opacity');
+
   if (previousButton.classList.contains('remove-button')){
     previousButton.classList.remove('remove-button');
   }
@@ -36,10 +47,20 @@ nextButton.addEventListener('click', () => {
 });
 
 previousButton.addEventListener('click', () => {
+  if (statusMessage.classList.contains('animate-opacity') && buttonsContainer.classList.contains('animate-opacity')) {
+    statusMessage.classList.remove('animate-opacity');
+    buttonsContainer.classList.remove('animate-opacity');
+    void statusMessage.offsetWidth;
+    void buttonsContainer.offsetWidth;
+  }
+
+  statusMessage.classList.add('animate-opacity');
+  buttonsContainer.classList.add('animate-opacity');
+  
   if (nextButton.classList.contains('remove-button')) {
     nextButton.classList.remove('remove-button');
   }
-  
+
   if (width > 0) {
     width -= 25;
 
