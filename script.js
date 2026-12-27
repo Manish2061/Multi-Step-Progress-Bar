@@ -6,6 +6,10 @@ const statusMessage = document.querySelector('.js-status-message');
 let width = 0;
 
 nextButton.addEventListener('click', () => {
+  if (previousButton.classList.contains('remove-button')){
+    previousButton.classList.remove('remove-button');
+  }
+
   if (width < 100) {
     width += 25;
 
@@ -24,6 +28,7 @@ nextButton.addEventListener('click', () => {
     if (width === 100) {
       document.querySelector('.js-step-number-4').classList.add('bg-green');
       statusMessage.innerText = 'FINISHED';
+      nextButton.classList.add('remove-button');
     }
 
     progressBarLine.style.width = `${width}%`;
@@ -31,12 +36,17 @@ nextButton.addEventListener('click', () => {
 });
 
 previousButton.addEventListener('click', () => {
+  if (nextButton.classList.contains('remove-button')) {
+    nextButton.classList.remove('remove-button');
+  }
+  
   if (width > 0) {
     width -= 25;
 
     if (width === 0) {
       document.querySelector('.js-step-number-1').classList.remove('bg-green');
       statusMessage.innerText = '';
+      previousButton.classList.add('remove-button');
     }
     if (width === 25) {
       document.querySelector('.js-step-number-2').classList.remove('bg-green');

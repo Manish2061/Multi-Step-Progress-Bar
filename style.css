@@ -93,3 +93,7 @@ button {
 .next-button {
   background-color: green;
 }
+
+.remove-button {
+  display: none;
+}
