@@ -26,17 +26,19 @@ body {
   margin-bottom: 50px;
 }
 
-.step-container {
-  
-}
-
 .progress-bar-line-container {
   position: absolute;
   width: 100%;
   height: 4px;
-  background-color: gray;
+  background-color: rgb(180, 180, 180);
   top: 23px;
   z-index: -1;
+}
+
+.progress-bar-line {
+  height: 100%;
+  background-color: green;
+  width: 0%;
 }
 
 .step-number {
@@ -48,8 +50,12 @@ body {
   border-radius: 50%;
   font-size: 24px;
   margin-bottom: 10px;
-  background-color: gray;
+  background-color: rgb(180, 180, 180);
   color: white;
+}
+
+.bg-green {
+  background-color: green;
 }
 
 .step-name {
@@ -62,6 +68,7 @@ body {
   margin-bottom: 25px;
   color: green;
   font-weight: bold;
+  height: 32px;
 }
 
 .buttons-container {
